@@ -3,122 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Насильственная преступность в муниципалитетах Бразилии</title>
+  <title>Статистика и аналитика Бразилии</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      margin: 0;
-      padding: 20px;
-      background-color: #f4f5f7;
-      color: #1f2937;
-    }
-    .container {
-      max-width: 1020px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 24px;
-      border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-    }
-    .header {
-      margin-bottom: 18px;
-    }
-    .header h1 {
-      margin: 0 0 6px 0;
-      font-size: 22px;
-      font-weight: 700;
-    }
-    .header p {
-      margin: 0;
-      font-size: 14px;
-      color: #6b7280;
-    }
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid #e5e7eb;
-    }
-    .tab-btn {
-      padding: 9px 15px;
-      border: 1px solid #d1d5db;
-      background-color: #ffffff;
-      color: #374151;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 500;
-      transition: all 0.15s ease;
-    }
-    .tab-btn:hover {
-      background-color: #f3f4f6;
-      border-color: #9ca3af;
-    }
-    .tab-btn.active {
-      background-color: #111827;
-      color: #ffffff;
-      border-color: #111827;
-    }
-    .map-frame {
-      display: none;
-      width: 100%;
-      height: 850px;
-      border: none;
-    }
-    .map-frame.active {
-      display: block;
-    }
-    @media (max-width: 640px) {
-      body { padding: 10px; }
-      .container { padding: 14px; }
-      .tab-btn { font-size: 13px; padding: 8px 12px; }
-      .map-frame { height: 680px; }
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 30px 20px; background: #f4f5f7; color: #1f2937; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .hero { background: #fff; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 24px; }
+    .hero h1 { margin: 0 0 10px 0; font-size: 26px; }
+    .hero p { margin: 0; font-size: 15px; color: #4b5563; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card { background: #fff; padding: 24px; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); text-decoration: none; color: inherit; border: 1px solid #e5e7eb; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: #111827; }
+    .card h2 { margin: 0 0 8px 0; font-size: 18px; }
+    .card p { margin: 0 0 16px 0; font-size: 14px; color: #6b7280; line-height: 1.4; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: #dcfce7; color: #166534; align-self: flex-start; }
+    .badge.soon { background: #f3f4f6; color: #6b7280; }
+    .footer { margin-top: 30px; text-align: center; font-size: 13px; color: #9ca3af; }
+    .footer a { color: #6b7280; }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <div class="header">
-    <h1>Насильственная преступность в муниципалитетах Бразилии</h1>
-    <p>Выберите категорию преступления для переключения интерактивной карты (данные SINESP VDE / IBGE на 100 тыс. жителей)</p>
+  <div class="hero">
+    <h1>Аналитика и карты Бразилии</h1>
+    <p>Интерактивные дашборды на основе официальной государственной статистики (SINESP VDE, IBGE, Центральный банк Бразилии) в разрезе муниципалитетов и штатов.</p>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="openMap(0, this)">Умышленные убийства</button>
-    <button class="tab-btn" onclick="openMap(1, this)">Покушения на убийство</button>
-    <button class="tab-btn" onclick="openMap(2, this)">Фемицид</button>
-    <button class="tab-btn" onclick="openMap(3, this)">Покушения на фемицид</button>
-    <button class="tab-btn" onclick="openMap(4, this)">Разбой со смерт. исходом</button>
-    <button class="tab-btn" onclick="openMap(5, this)">Побои со смерт. исходом</button>
+  <div class="grid">
+    <a href="violence.html" class="card">
+      <div>
+        <h2>Насильственная преступность</h2>
+        <p>6 интерактивных карт по 5 570 муниципалитетам: убийства, покушения, фемицид, разбой и побои на 100 тыс. жителей.</p>
+      </div>
+      <span class="badge">Открыть карты →</span>
+    </a>
+
+    <a href="finance.html" class="card">
+      <div>
+        <h2>Финансовые преступления</h2>
+        <p>Статистика мошенничества, киберпреступлений и экономических правонарушений по регионам страны.</p>
+      </div>
+      <span class="badge soon">Скоро</span>
+    </a>
+
+    <a href="property.html" class="card">
+      <div>
+        <h2>Имущественные преступления</h2>
+        <p>Кражи и разбойные угоны автотранспорта (Furto и Roubo de veículo) в пересчёте на население.</p>
+      </div>
+      <span class="badge soon">Скоро</span>
+    </a>
   </div>
 
-  <iframe class="map-frame active" data-id="qkte4/1/" loading="lazy"></iframe>
-  <iframe class="map-frame" data-id="QxSjV/2/" loading="lazy"></iframe>
-  <iframe class="map-frame" data-id="idgbD/3/" loading="lazy"></iframe>
-  <iframe class="map-frame" data-id="ZeAX6/1/" loading="lazy"></iframe>
-  <iframe class="map-frame" data-id="fcAMp/1/" loading="lazy"></iframe>
-  <iframe class="map-frame" data-id="1qm5F/1/" loading="lazy"></iframe>
+  <div class="footer">
+    Подготовлено для канала <a href="https://t.me" target="_blank">@tulpsred</a>
+  </div>
 </div>
-
-<script>
-  const baseUrl = "https://" + "datawrapper.dwcdn.net/";
-  document.querySelectorAll('.map-frame').forEach(frame => {
-    frame.src = baseUrl + frame.getAttribute('data-id');
-  });
-
-  function openMap(index, btn) {
-    document.querySelectorAll('.map-frame').forEach((el, i) => {
-      el.classList.toggle('active', i === index);
-    });
-    document.querySelectorAll('.tab-btn').forEach(el => {
-      el.classList.remove('active');
-    });
-    btn.classList.add('active');
-  }
-</script>
 
 </body>
 </html>
