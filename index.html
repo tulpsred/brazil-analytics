@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Бразилия в цифрах — Аналитика и карты от @tulpsred</title>
   <style>
-    :root {
+       :root {
       --bg: #FAF9F6;
       --surface: #FFFFFF;
-      --text: #141413;
-      --muted: #5C5C58;
-      --border: #E2E0D8;
-      --br-green: #009C3B;
-      --br-yellow: #FFDF00;
-      --marx-red: #D92D20;
+      --text: #1F2421;
+      --muted: #646B66;
+      --border: #E4E6E1;
+      --br-green: #2E7D5B;
+      --marx-red: #B84A39;
     }
+
     * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
@@ -59,7 +59,7 @@
       border: 1px solid rgba(0,0,0,0.1);
     }
     .logo-flag span:nth-child(1) { background: var(--br-green); flex: 1; }
-    .logo-flag span:nth-child(2) { background: var(--br-yellow); flex: 1; }
+    .logo-flag span:nth-child(2) { background: var(--br-green); flex: 1; }
     .logo-flag span:nth-child(3) { background: var(--marx-red); flex: 1; }
     .nav-links {
       display: flex;
@@ -87,7 +87,7 @@
     }
     .kicker {
       display: inline-block;
-      background: var(--br-yellow);
+      background: var(--br-green);
       color: var(--text);
       font-size: 12px;
       font-weight: 800;
@@ -178,7 +178,7 @@
     }
     .card.red::before { background: var(--marx-red); }
     .card.green::before { background: var(--br-green); }
-    .card.yellow::before { background: var(--br-yellow); }
+    .card.yellow::before { background: var(--br-green); }
 
     .card:hover {
       transform: translateY(-4px);
@@ -196,9 +196,9 @@
       margin-bottom: 14px;
       align-self: flex-start;
     }
-    .card.red .card-tag { background: #FEE4E2; color: var(--marx-red); }
+    .card.red .card-tag { background: #F5EBE9; color: var(--marx-red); }
     .card.green .card-tag { background: #DCFCE7; color: var(--br-green); }
-    .card.yellow .card-tag { background: #FEF9C3; color: #854D0E; }
+    .card.yellow .card-tag { background: #E8F3EE; color: #854D0E; }
 
     .card h2 {
       margin: 0 0 10px 0;
@@ -248,11 +248,11 @@
       font-size: 13px;
       color: var(--muted);
     }
-    .footer a {
-      color: var(--text);
-      font-weight: 700;
+        .footer a {
+      color: var(--br-green);
+      font-weight: 600;
       text-decoration: none;
-      border-bottom: 2px solid var(--br-yellow);
+      border-bottom: 1px solid var(--br-green);
     }
   </style>
 </head>
@@ -261,12 +261,12 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a href="index.html" class="logo">
-      <span class="logo-flag"><span></span><span></span><span></span></span>
-      БРАЗИЛИЯ В ЦИФРАХ
+         <a href="index.html" class="logo" style="font-weight: 600; letter-spacing: 0.02em;">
+      🇧🇷 БРАЗИЛИЯ В ЦИФРАХ
     </a>
     <nav class="nav-links">
       <a href="violence.html">Насилие</a>
-      <a href="economy-deaths.html">Экономика и смерти</a>
+      <a href="economy-deaths.html">Экономика и неравенство</a>
       <a href="property-drugs.html">Имущество и трафик</a>
     </nav>
   </div>
