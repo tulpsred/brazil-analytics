@@ -274,6 +274,9 @@
 .card.red { background-image: linear-gradient(rgba(20, 20, 19, 0.52), rgba(20, 20, 19, 0.78)), url('images/card-violence.jpg') !important; }
 .card.green { background-image: linear-gradient(rgba(20, 20, 19, 0.52), rgba(20, 20, 19, 0.78)), url('images/card-economy.jpg') !important; }
 .card.yellow { background-image: linear-gradient(rgba(20, 20, 19, 0.52), rgba(20, 20, 19, 0.78)), url('images/card-property.jpg') !important; }
+  .grid { grid-template-columns: repeat(2, 1fr) !important; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr !important; } }
+.card.demo { background-image: linear-gradient(rgba(20, 20, 19, 0.55), rgba(20, 20, 19, 0.82)), url('images/card-economy.jpg') !important; }
   </style>
 </head>
 <body>
@@ -292,6 +295,7 @@
       <a href="violence.html">Насилие</a>
       <a href="economy-deaths.html">Экономика и неравенство</a>
       <a href="property-drugs.html">Имущество и наркотрафик</a>
+      <a href="demography-correlations.html">Демография и корреляции</a>
       <span style="margin-left:10px;border-left:1px solid #ddd;padding-left:10px;">
   <button onclick="applyLang('ru')" style="border:0;background:none;cursor:pointer;">RU</button>
   <button onclick="applyLang('en')" style="border:0;background:none;cursor:pointer;">EN</button>
@@ -327,6 +331,15 @@
 
   <div class="grid">
     <a href="violence.html" class="card red">
+    <a href="demography-correlations.html" class="card demo">
+      <div>
+        <span class="card-tag">Аналитика и графики • 5 визуализаций</span>
+        <h2>Демография жертв и корреляции</h2>
+        <p>Расово-гендерный профиль убийств, «скрытые» смерти (IPEA) и диаграммы зависимости преступности от индекса Джини и доходов.</p>
+      </div>
+      <span class="card-cta">Открыть аналитику →</span>
+    </a>
+
       <div>
         <span class="card-tag">Муниципальный уровень • 6 карт</span>
         <h2>Насильственная преступность</h2>
