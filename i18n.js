@@ -138,7 +138,23 @@ const dict = {
     "Дата-исследование • 2026": { en: "Data Research • 2026", pt: "Pesquisa de Dados • 2026" },
   "География неравенства и преступности в Бразилии": { en: "Geography of Inequality and Crime in Brazil", pt: "Geografia da Desigualdade e do Crime no Brasil" },
   "Интерактивный атлас на основе официальной статистики Минюста (SINESP VDE) и переписи населения (IBGE): как классовое расслоение, капитал и периферийное развитие определяют карту преступлений.": { en: "Interactive atlas based on official Ministry of Justice (SINESP VDE) and IBGE census data: how class stratification, capital, and peripheral development shape the crime map.", pt: "Atlas interativo baseado em dados oficiais do Ministério da Justiça (SINESP VDE) e do Censo IBGE: como a estratificação de classes, o capital e o desenvolvimento periférico moldam o mapa da criminalidade." },
-  "Разделы исследования": { en: "Research Sections", pt: "Seções da Pesquisa" }
+  "Разделы исследования": { en: "Research Sections", pt: "Seções da Pesquisa" },
+    "муниципалитетов проанализировано в блоке насильственной преступности": { en: "municipalities analyzed in the violent crime section", pt: "municípios analisados no bloco de crimes violentos" },
+  "федеративных единиц (штатов) в экономическом и имущественном срезах": { en: "federative units (states) in the economic and property sections", pt: "unidades federativas (estados) nos recortes econômico e patrimonial" },
+  "интерактивных карт с нормировкой показателей на 100 000 жителей": { en: "interactive maps normalized per 100,000 inhabitants", pt: "mapas interativos normalizados por 100 mil habitantes" },
+  "Муниципальный уровень • 6 карт": { en: "Municipal Level • 6 Maps", pt: "Nível Municipal • 6 Mapas" },
+  "Насильственная преступность": { en: "Violent Crime", pt: "Criminalidade Violenta" },
+  "Умышленные убийства, покушения, фемицид, разбой и побои со смертельным исходом по всем 5 570 городам страны.": { en: "Intentional homicides, attempted murders, femicide, robbery-murders, and fatal assaults across all 5,570 cities.", pt: "Homicídios dolosos, tentativas de homicídio, feminicídio, latrocínio e lesão corporal seguida de morte nos 5.570 municípios." },
+  "Открыть атлас насилия →": { en: "Open violence atlas →", pt: "Abrir atlas da violência →" },
+  "Уровень штатов • 6 карт": { en: "State Level • 6 Maps", pt: "Nível Estadual • 6 Mapas" },
+  "Экономика, неравенство и социальная цена": { en: "Economy, Inequality & Social Cost", pt: "Economia, Desigualdade e Custo Social" },
+  "Среднедушевой доход, ВВП на душу населения и индекс Джини в сопоставлении с гибелью от рук силовиков и самоубийствами.": { en: "Per capita income, GDP per capita, and Gini index compared with deaths by state intervention and suicides.", pt: "Renda domiciliar per capita, PIB per capita e índice de Gini comparados com mortes por intervenção policial e suicídios." },
+  "Открыть экономический срез →": { en: "Open economic slice →", pt: "Abrir recorte econômico →" },
+  "Уровень штатов • 5 карт": { en: "State Level • 5 Maps", pt: "Nível Estadual • 5 Mapas" },
+  "Имущественные преступления и наркотрафик": { en: "Property Crime & Drug Trafficking", pt: "Crimes Patrimoniais e Tráfico de Drogas" },
+  "Тайные кражи и разбойные угоны авто, налёты на банки и грузовые коридоры, а также статистика выявления наркоторговли.": { en: "Vehicle thefts and armed carjackings, bank and cargo robberies, and drug trafficking detection rates.", pt: "Furtos e roubos de veículos, roubos a instituições financeiras e de cargas, além dos registros de tráfico de drogas." },
+  "Открыть имущественный блок →": { en: "Open property section →", pt: "Abrir bloco patrimonial →" },
+  "О методологии и источниках": { en: "Methodology & Data Sources", pt: "Metodologia e Fontes de Dados" }
 };
 function applyLang(lang) {
   localStorage.setItem('lang', lang);
