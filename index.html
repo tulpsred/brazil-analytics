@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Бразилия в цифрах — Аналитика и карты от @tulpsred</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
        :root {
       --bg: #FAF9F6;
@@ -254,6 +255,13 @@
       text-decoration: none;
       border-bottom: 1px solid var(--br-green);
     }
+    body, h1, h2, h3, .fact-num, .section-title, .card h2, .kicker, .card-tag, .nav-links a, .logo, .card-cta {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 500 !important;
+}
+.hero h1 { font-weight: 400 !important; letter-spacing: -0.02em; }
+.fact-num { font-weight: 400 !important; }
+.kicker { color: #FFFFFF !important; letter-spacing: 0.08em; }
   </style>
 </head>
 <body>
@@ -262,7 +270,11 @@
   <div class="topbar-inner">
     <a href="index.html" class="logo">
          <a href="index.html" class="logo" style="font-weight: 600; letter-spacing: 0.02em;">
-      🇧🇷 БРАЗИЛИЯ В ЦИФРАХ
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:16px;background:#2E7D5B;border-radius:2px;position:relative;overflow:hidden;">
+  <span style="width:11px;height:11px;background:#EAB308;transform:rotate(45deg);display:block;"></span>
+  <span style="width:6px;height:6px;background:#1E40AF;border-radius:50%;position:absolute;"></span>
+</span>
+ БРАЗИЛИЯ В ЦИФРАХ
     </a>
     <nav class="nav-links">
       <a href="violence.html">Насилие</a>
