@@ -154,11 +154,15 @@ const dict = {
   "Имущественные преступления и наркотрафик": { en: "Property Crime & Drug Trafficking", pt: "Crimes Patrimoniais e Tráfico de Drogas" },
   "Тайные кражи и разбойные угоны авто, налёты на банки и грузовые коридоры, а также статистика выявления наркоторговли.": { en: "Vehicle thefts and armed carjackings, bank and cargo robberies, and drug trafficking detection rates.", pt: "Furtos e roubos de veículos, roubos a instituições financeiras e de cargas, além dos registros de tráfico de drogas." },
   "Открыть имущественный блок →": { en: "Open property section →", pt: "Abrir bloco patrimonial →" },
-  "О методологии и источниках": { en: "Methodology & Data Sources", pt: "Metodologia e Fontes de Dados" }
+  "О методологии и источниках": { en: "Methodology & Data Sources", pt: "Metodologia e Fontes de Dados" },
+    "Все абсолютные показатели преступности и смертности пересчитаны на": { en: "All absolute crime and mortality figures are normalized per", pt: "Todos os números absolutos de criminalidade e mortalidade foram calculados por" },
+  "100 000 жителей": { en: "100,000 inhabitants", pt: "100.000 habitantes" },
+  "по данным переписи IBGE, чтобы корректно сопоставлять мегаполисы Юго-Востока с малонаселёнными муниципалитетами Амазонии. Экономические метрики приведены по данным PNAD Contínua и Contas Regionais (IBGE).": { en: "using IBGE census data to accurately compare Southeast metropolises with sparsely populated Amazon municipalities. Economic metrics are sourced from PNAD Contínua and Contas Regionais (IBGE).", pt: "segundo o Censo IBGE, permitindo comparar metrópoles do Sudeste com municípios pouco povoados da Amazônia. Os indicadores econômicos são da PNAD Contínua e Contas Regionais (IBGE)." },
+  "Исследование и визуализация подготовлены автором канала": { en: "Research and visualization by channel author", pt: "Pesquisa e visualização elaboradas pelo autor do canal" }
 };
 function applyLang(lang) {
   localStorage.setItem('lang', lang);
-  document.querySelectorAll('a, h1, h2, h3, p, span, button').forEach(el => {
+  document.querySelectorAll('a, h1, h2, h3, p, span, button, div, footer').forEach(el => {
     el.childNodes.forEach(node => {
       if (node.nodeType === 3 && node.textContent.trim()) {
         const t = node._ru || node.textContent.trim();
