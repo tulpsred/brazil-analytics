@@ -3,54 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Экономика и социальная цена — Бразилия в цифрах</title>
+  <title>Экономика и неравенство — Бразилия в цифрах</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --bg: #FAF9F6;
       --surface: #FFFFFF;
-      --text: #141413;
-      --muted: #5C5C58;
-      --border: #E2E0D8;
-      --br-green: #009C3B;
-      --br-yellow: #FFDF00;
-      --marx-red: #D92D20;
+      --text: #1F2421;
+      --muted: #646B66;
+      --border: #E4E6E1;
+      --br-green: #2E7D5B;
+      --marx-red: #B84A39;
     }
     * { box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; margin: 0; background: var(--bg); color: var(--text); }
     .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; }
     .topbar-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; text-decoration: none; color: var(--text); }
-    .logo-flag { display: inline-flex; width: 22px; height: 14px; border-radius: 3px; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); }
-    .logo-flag span:nth-child(1) { background: var(--br-green); flex: 1; }
-    .logo-flag span:nth-child(2) { background: var(--br-yellow); flex: 1; }
-    .logo-flag span:nth-child(3) { background: var(--marx-red); flex: 1; }
-    .nav-links { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 16px; text-decoration: none; color: var(--text); letter-spacing: 0.02em; }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; font-weight: 500; }
     .nav-links a { color: var(--muted); text-decoration: none; }
     .nav-links a:hover, .nav-links a.current { color: var(--text); border-bottom: 2px solid var(--br-green); padding-bottom: 2px; }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 28px 24px 50px; }
-    .back-link { display: inline-block; margin-bottom: 14px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .back-link { display: inline-block; margin-bottom: 14px; color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
     .back-link:hover { color: var(--text); }
 
-    .panel { background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--br-green); border-radius: 12px; padding: 28px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--br-green); border-radius: 12px; padding: 28px; }
     .header { margin-bottom: 20px; }
-    .header h1 { margin: 0 0 8px 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
-    .header p { margin: 0; font-size: 15px; color: var(--muted); }
+    .header h1 { margin: 0 0 8px 0; font-size: clamp(22px, 3vw, 28px); font-weight: 400; letter-spacing: -0.02em; }
+    .header p { margin: 0; font-size: 15px; color: var(--muted); font-weight: 400; }
 
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    .tab-btn {
-      padding: 9px 14px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-      transition: 0.15s;
-    }
+    .tab-btn { padding: 9px 14px; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 6px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; transition: 0.15s; }
     .tab-btn:hover { border-color: var(--text); }
-    .tab-btn.active { background: var(--br-green); color: #fff; border-color: var(--br-green); }
+    .tab-btn.active { background: var(--br-green); color: #FFFFFF; border-color: var(--br-green); }
 
     .map-frame { display: none; width: 100%; height: 850px; border: none; }
     .map-frame.active { display: block; }
@@ -66,13 +52,16 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a href="index.html" class="logo">
-      <span class="logo-flag"><span></span><span></span><span></span></span>
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:16px;background:#2E7D5B;border-radius:2px;position:relative;overflow:hidden;">
+        <span style="width:11px;height:11px;background:#EAB308;transform:rotate(45deg);display:block;"></span>
+        <span style="width:6px;height:6px;background:#1E40AF;border-radius:50%;position:absolute;"></span>
+      </span>
       БРАЗИЛИЯ В ЦИФРАХ
     </a>
     <nav class="nav-links">
       <a href="violence.html">Насилие</a>
-      <a href="economy-deaths.html" class="current">Экономика и смерти</a>
-      <a href="property-drugs.html">Имущество и трафик</a>
+      <a href="economy-deaths.html" class="current">Экономика и неравенство</a>
+      <a href="property-drugs.html">Имущество и наркотрафик</a>
     </nav>
   </div>
 </header>
@@ -115,6 +104,10 @@
     document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
     btn.classList.add('active');
   }
+</script>
+</body>
+</html>
+
 </script>
 </body>
 </html>
