@@ -62,6 +62,11 @@
       <a href="violence.html">Насилие</a>
       <a href="economy-deaths.html">Экономика и неравенство</a>
       <a href="property-drugs.html" class="current">Имущество и наркотрафик</a>
+      <span style="margin-left:10px;border-left:1px solid #ddd;padding-left:10px;">
+  <button onclick="applyLang('ru')" style="border:0;background:none;cursor:pointer;">RU</button>
+  <button onclick="applyLang('en')" style="border:0;background:none;cursor:pointer;">EN</button>
+  <button onclick="applyLang('pt')" style="border:0;background:none;cursor:pointer;">PT</button>
+</span>
     </nav>
   </div>
 </header>
@@ -103,5 +108,7 @@
     btn.classList.add('active');
   }
 </script>
+  <script src="i18n.js"></script>
+<script>applyLang(localStorage.getItem('lang') || 'ru');</script>
 </body>
 </html>
