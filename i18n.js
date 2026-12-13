@@ -134,7 +134,7 @@ const dict = {
   "Насилие": { en: "Violence", pt: "Violência" },
   "Экономика и неравенство": { en: "Economy & Inequality", pt: "Economia e Desigualdade" },
   "Имущество и наркотрафик": { en: "Property & Drugs", pt: "Patrimônio e Tráfico" },
-  "← На главную страницу": { en: "← BACK TO HOME", pt: "← VOLTAR AO INÍCIO" }
+  "← На главную страницу": { en: "← BACK TO HOME", pt: "← VOLTAR AO INÍCIO" },
     "Дата-исследование • 2026": { en: "Data Research • 2026", pt: "Pesquisa de Dados • 2026" },
   "География неравенства и преступности в Бразилии": { en: "Geography of Inequality and Crime in Brazil", pt: "Geografia da Desigualdade e do Crime no Brasil" },
   "Интерактивный атлас на основе официальной статистики Минюста (SINESP VDE) и переписи населения (IBGE): как классовое расслоение, капитал и периферийное развитие определяют карту преступлений.": { en: "Interactive atlas based on official Ministry of Justice (SINESP VDE) and IBGE census data: how class stratification, capital, and peripheral development shape the crime map.", pt: "Atlas interativo baseado em dados oficiais do Ministério da Justiça (SINESP VDE) e do Censo IBGE: como a estratificação de classes, o capital e o desenvolvimento periférico moldam o mapa da criminalidade." },
