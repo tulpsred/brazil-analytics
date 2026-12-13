@@ -181,7 +181,19 @@ const dict = {
   "Разбойные угоны авто": { en: "Armed Carjacking", pt: "Roubo de Veículo" },
   "Ограбления банков": { en: "Bank Robbery", pt: "Roubo a Banco" },
   "Ограбления грузов": { en: "Cargo Robbery", pt: "Roubo de Carga" },
-  "Наркоторговля": { en: "Drug Trafficking", pt: "Tráfico de Drogas" }
+  "Наркоторговля": { en: "Drug Trafficking", pt: "Tráfico de Drogas" },
+    "Демография и корреляции": { en: "Demography & Correlations", pt: "Demografia e Correlações" },
+  "Аналитика и графики • 5 визуализаций": { en: "Analytics & Charts • 5 Visuals", pt: "Análise e Gráficos • 5 Visuais" },
+  "Демография жертв и корреляции": { en: "Victim Demography & Correlations", pt: "Demografia das Vítimas e Correlações" },
+  "Расово-гендерный профиль убийств, «скрытые» смерти (IPEA) и диаграммы зависимости преступности от индекса Джини и доходов.": { en: "Race-gender homicide profile, 'hidden' deaths (IPEA), and scatter plots linking crime to Gini index and income.", pt: "Perfil racial e de gênero dos homicídios, mortes 'ocultas' (IPEA) e gráficos de correlação entre crime, índice de Gini e renda." },
+  "Открыть аналитику →": { en: "Open analytics →", pt: "Abrir análise →" },
+  "Демография жертв и статистические корреляции": { en: "Victim Demography & Statistical Correlations", pt: "Demografia das Vítimas e Correlações Estatísticas" },
+  "Расово-гендерный профиль смертности, «скрытые убийства» (IPEA) и связь социально-экономического неравенства с преступностью": { en: "Race-gender mortality profile, 'hidden homicides' (IPEA), and the link between socioeconomic inequality and crime", pt: "Perfil racial e de gênero da mortalidade, 'homicídios ocultos' (IPEA) e a relação entre desigualdade e crime" },
+  "Убийства по расе и полу": { en: "Homicides by Race & Sex", pt: "Homicídios por Raça e Sexo" },
+  "Официальные и «скрытые» убийства": { en: "Official vs 'Hidden' Homicides", pt: "Homicídios Registrados vs 'Ocultos'" },
+  "Расовый разрыв в 27 столицах": { en: "Racial Gap in 27 Capitals", pt: "Desigualdade Racial nas 27 Capitais" },
+  "Индекс Джини и разбойные угоны": { en: "Gini Index vs Armed Carjackings", pt: "Índice de Gini vs Roubo de Veículos" },
+  "Доходы и кражи авто": { en: "Income vs Vehicle Theft", pt: "Renda vs Furto de Veículos" }
 };
 function applyLang(lang) {
   localStorage.setItem('lang', lang);
