@@ -147,7 +147,7 @@ const dict = {
   "Умышленные убийства, покушения, фемицид, разбой и побои со смертельным исходом по всем 5 570 городам страны.": { en: "Intentional homicides, attempted murders, femicide, robbery-murders, and fatal assaults across all 5,570 cities.", pt: "Homicídios dolosos, tentativas de homicídio, feminicídio, latrocínio e lesão corporal seguida de morte nos 5.570 municípios." },
   "Открыть атлас насилия →": { en: "Open violence atlas →", pt: "Abrir atlas da violência →" },
   "Уровень штатов • 6 карт": { en: "State Level • 6 Maps", pt: "Nível Estadual • 6 Mapas" },
-  "Экономика, неравенство и социальная цена": { en: "Economy, Inequality & Social Cost", pt: "Economia, Desigualdade e Custo Social" },
+  "Экономика, неравенство и социальная сцена": { en: "Economy, Inequality & Social Scene", pt: "Economia, Desigualdade e Cenário Social" },
   "Среднедушевой доход, ВВП на душу населения и индекс Джини в сопоставлении с гибелью от рук силовиков и самоубийствами.": { en: "Per capita income, GDP per capita, and Gini index compared with deaths by state intervention and suicides.", pt: "Renda domiciliar per capita, PIB per capita e índice de Gini comparados com mortes por intervenção policial e suicídios." },
   "Открыть экономический срез →": { en: "Open economic slice →", pt: "Abrir recorte econômico →" },
   "Уровень штатов • 5 карт": { en: "State Level • 5 Maps", pt: "Nível Estadual • 5 Mapas" },
