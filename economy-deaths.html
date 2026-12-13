@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Экономика, неравенство и социальная цена — Бразилия</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 20px; background: #f4f5f7; color: #1f2937; }
+    .container { max-width: 1020px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .back-link { display: inline-block; margin-bottom: 16px; color: #2563eb; text-decoration: none; font-size: 14px; font-weight: 500; }
+    .back-link:hover { text-decoration: underline; }
+    .header { margin-bottom: 18px; }
+    .header h1 { margin: 0 0 6px 0; font-size: 22px; }
+    .header p { margin: 0; font-size: 14px; color: #6b7280; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #e5e7eb; }
+    .tab-btn { padding: 9px 15px; border: 1px solid #d1d5db; background: #fff; color: #374151; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; transition: 0.15s; }
+    .tab-btn:hover { background: #f3f4f6; }
+    .tab-btn.active { background: #111827; color: #fff; border-color: #111827; }
+    .map-frame { display: none; width: 100%; height: 850px; border: none; }
+    .map-frame.active { display: block; }
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .container { padding: 14px; }
+      .tab-btn { font-size: 13px; padding: 8px 12px; }
+      .map-frame { height: 680px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back-link">← Вернуться на главную</a>
+
+  <div class="header">
+    <h1>Экономика, неравенство и социальная цена по штатам Бразилии</h1>
+    <p>Сопоставление уровня доходов, ВРП и расслоения (IBGE) со смертностью в ходе силовых операций и самоубийствами (SINESP VDE)</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openMap(0, this)">Среднедушевой доход</button>
+    <button class="tab-btn" onclick="openMap(1, this)">ВВП на душу населения</button>
+    <button class="tab-btn" onclick="openMap(2, this)">Индекс Джини</button>
+    <button class="tab-btn" onclick="openMap(3, this)">Гибель от действий силовиков</button>
+    <button class="tab-btn" onclick="openMap(4, this)">Гибель силовиков</button>
+    <button class="tab-btn" onclick="openMap(5, this)">Самоубийства</button>
+  </div>
+
+  <iframe class="map-frame active" data-id="nh6Lg/1/" loading="lazy"></iframe>
+  <iframe class="map-frame" data-id="Gt6Gc/1/" loading="lazy"></iframe>
+  <iframe class="map-frame" data-id="tjY2F/1/" loading="lazy"></iframe>
+  <iframe class="map-frame" data-id="Zicn7/1/" loading="lazy"></iframe>
+  <iframe class="map-frame" data-id="pLeOx/1/" loading="lazy"></iframe>
+  <iframe class="map-frame" data-id="BonBu/1/" loading="lazy"></iframe>
+</div>
+
+<script>
+  const baseUrl = "https://" + "datawrapper.dwcdn.net/";
+  document.querySelectorAll('.map-frame').forEach(frame => {
+    frame.src = baseUrl + frame.getAttribute('data-id');
+  });
+
+  function openMap(index, btn) {
+    document.querySelectorAll('.map-frame').forEach((el, i) => el.classList.toggle('active', i === index));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
