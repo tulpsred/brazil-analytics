@@ -3,60 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Насильственная преступность в Бразилии</title>
+  <title>Насильственная преступность — Бразилия в цифрах</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 20px; background: #f4f5f7; color: #1f2937; }
-    .container { max-width: 1020px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-    .back-link { display: inline-block; margin-bottom: 16px; color: #2563eb; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .back-link:hover { text-decoration: underline; }
-    .header { margin-bottom: 18px; }
-    .header h1 { margin: 0 0 6px 0; font-size: 22px; }
-    .header p { margin: 0; font-size: 14px; color: #6b7280; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #e5e7eb; }
-    .tab-btn { padding: 9px 15px; border: 1px solid #d1d5db; background: #fff; color: #374151; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500; transition: 0.15s; }
-    .tab-btn:hover { background: #f3f4f6; }
-    .tab-btn.active { background: #111827; color: #fff; border-color: #111827; }
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --text: #141413;
+      --muted: #5C5C58;
+      --border: #E2E0D8;
+      --br-green: #009C3B;
+      --br-yellow: #FFDF00;
+      --marx-red: #D92D20;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; margin: 0; background: var(--bg); color: var(--text); }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; text-decoration: none; color: var(--text); }
+    .logo-flag { display: inline-flex; width: 22px; height: 14px; border-radius: 3px; overflow: hidden; border: 1px solid rgba(0,0,0,0.1); }
+    .logo-flag span:nth-child(1) { background: var(--br-green); flex: 1; }
+    .logo-flag span:nth-child(2) { background: var(--br-yellow); flex: 1; }
+    .logo-flag span:nth-child(3) { background: var(--marx-red); flex: 1; }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.current { color: var(--text); border-bottom: 2px solid var(--marx-red); padding-bottom: 2px; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 24px 50px; }
+    .back-link { display: inline-block; margin-bottom: 14px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .back-link:hover { color: var(--text); }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--marx-red); border-radius: 12px; padding: 28px; }
+    .header { margin-bottom: 20px; }
+    .header h1 { margin: 0 0 8px 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
+    .header p { margin: 0; font-size: 15px; color: var(--muted); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .tab-btn {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--text); }
+    .tab-btn.active { background: var(--marx-red); color: #fff; border-color: var(--marx-red); }
+
     .map-frame { display: none; width: 100%; height: 850px; border: none; }
     .map-frame.active { display: block; }
     @media (max-width: 640px) {
-      body { padding: 10px; }
-      .container { padding: 14px; }
-      .tab-btn { font-size: 13px; padding: 8px 12px; }
+      .container { padding: 16px 12px; }
+      .panel { padding: 16px; }
       .map-frame { height: 680px; }
     }
   </style>
 </head>
 <body>
 
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-flag"><span></span><span></span><span></span></span>
+      БРАЗИЛИЯ В ЦИФРАХ
+    </a>
+    <nav class="nav-links">
+      <a href="violence.html" class="current">Насилие</a>
+      <a href="economy-deaths.html">Экономика и смерти</a>
+      <a href="property-drugs.html">Имущество и трафик</a>
+    </nav>
+  </div>
+</header>
+
 <div class="container">
-  <a href="index.html" class="back-link">← Вернуться на главную</a>
+  <a href="index.html" class="back-link">← На главную страницу</a>
 
-  <div class="header">
-    <h1>Насильственная преступность в муниципалитетах Бразилии</h1>
-    <p>Выберите категорию преступления для переключения интерактивной карты (данные SINESP VDE / IBGE на 100 тыс. жителей)</p>
+  <div class="panel">
+    <div class="header">
+      <h1>Насильственная преступность в муниципалитетах Бразилии</h1>
+      <p>Выберите категорию преступления для переключения интерактивной карты (данные SINESP VDE / IBGE на 100 000 жителей по 5 570 городам)</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openMap(0, this)">Умышленные убийства</button>
+      <button class="tab-btn" onclick="openMap(1, this)">Покушения на убийство</button>
+      <button class="tab-btn" onclick="openMap(2, this)">Фемицид</button>
+      <button class="tab-btn" onclick="openMap(3, this)">Покушения на фемицид</button>
+      <button class="tab-btn" onclick="openMap(4, this)">Разбой со смерт. исходом</button>
+      <button class="tab-btn" onclick="openMap(5, this)">Побои со смерт. исходом</button>
+    </div>
+
+    <iframe class="map-frame active" data-id="qkte4/1/" loading="lazy"></iframe>
+    <iframe class="map-frame" data-id="QxSjV/3/" loading="lazy"></iframe>
+    <iframe class="map-frame" data-id="idgbD/3/" loading="lazy"></iframe>
+    <iframe class="map-frame" data-id="ZeAX6/1/" loading="lazy"></iframe>
+    <iframe class="map-frame" data-id="fcAMp/1/" loading="lazy"></iframe>
+    <iframe class="map-frame" data-id="1qm5F/1/" loading="lazy"></iframe>
   </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="openMap(0, this)">Умышленные убийства</button>
-    <button class="tab-btn" onclick="openMap(1, this)">Покушения на убийство</button>
-    <button class="tab-btn" onclick="openMap(2, this)">Фемицид</button>
-    <button class="tab-btn" onclick="openMap(3, this)">Покушения на фемицид</button>
-    <button class="tab-btn" onclick="openMap(4, this)">Разбой со смерт. исходом</button>
-    <button class="tab-btn" onclick="openMap(5, this)">Побои со смерт. исходом</button>
-  </div>
-
-  <iframe class="map-frame active" data-id="qkte4/1/" loading="lazy"></iframe>
-  <iframe class="map-frame" data-id="QxSjV/3/" loading="lazy"></iframe>
-  <iframe class="map-frame" data-id="idgbD/3/" loading="lazy"></iframe>
-  <iframe class="map-frame" data-id="ZeAX6/1/" loading="lazy"></iframe>
-  <iframe class="map-frame" data-id="fcAMp/1/" loading="lazy"></iframe>
-  <iframe class="map-frame" data-id="1qm5F/1/" loading="lazy"></iframe>
 </div>
 
 <script>
-  const baseUrl = "https://" + "datawrapper.dwcdn.net/";
+  const domain = ["https:/", "datawrapper.dwcdn.net"].join("/");
   document.querySelectorAll('.map-frame').forEach(frame => {
-    frame.src = baseUrl + frame.getAttribute('data-id');
+    frame.src = domain + "/" + frame.getAttribute('data-id');
   });
 
   function openMap(index, btn) {
