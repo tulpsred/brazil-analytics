@@ -129,3 +129,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const saved = localStorage.getItem('siteLang') || 'ru';
   setLang(saved);
 });
+const dict = {
+  "БРАЗИЛИЯ В ЦИФРАХ": { en: "BRAZIL IN NUMBERS", pt: "BRASIL EM NÚMEROS" },
+  "Насилие": { en: "Violence", pt: "Violência" },
+  "Экономика и неравенство": { en: "Economy & Inequality", pt: "Economia e Desigualdade" },
+  "Имущество и наркотрафик": { en: "Property & Drugs", pt: "Patrimônio e Tráfico" },
+  "← На главную страницу": { en: "← BACK TO HOME", pt: "← VOLTAR AO INÍCIO" }
+};
+function applyLang(lang) {
+  localStorage.setItem('lang', lang);
+  document.querySelectorAll('a, h1, h2, h3, p, span, button').forEach(el => {
+    if (el.children.length === 0) {
+      const t = el.dataset.ru || el.textContent.trim();
+      if (!el.dataset.ru) el.dataset.ru = t;
+      el.textContent = (lang === 'ru') ? t : (dict[t]?.[lang] || t);
+    }
+  });
+}
