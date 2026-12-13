@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Демография жертв и корреляции — Бразилия в цифрах</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 44'%3E%3Crect width='64' height='44' rx='6' fill='%232E7D5B'/%3E%3Cpolygon points='32,6 58,22 32,38 6,22' fill='%23EAB308'/%3E%3Ccircle cx='32' cy='22' r='10' fill='%231E40AF'/%3E%3C/svg%3E">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root { --bg: #FAF9F6; --surface: #FFFFFF; --text: #1F2421; --muted: #646B66; --border: #E4E6E1; --br-green: #2E7D5B; --marx-red: #B84A39; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 400; margin: 0; background: var(--bg); color: var(--text); }
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 16px; text-decoration: none; color: var(--text); letter-spacing: 0.02em; }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; font-weight: 500; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover, .nav-links a.current { color: var(--text); border-bottom: 2px solid var(--br-green); padding-bottom: 2px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 24px 50px; }
+    .back-link { display: inline-block; margin-bottom: 14px; color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--br-green); border-radius: 12px; padding: 28px; }
+    .header { margin-bottom: 20px; }
+    .header h1 { margin: 0 0 8px 0; font-size: clamp(22px, 3vw, 28px); font-weight: 400; letter-spacing: -0.02em; }
+    .header p { margin: 0; font-size: 15px; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .tab-btn { padding: 9px 14px; border: 1px solid var(--border); background: var(--bg); color: var(--text); border-radius: 6px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; transition: 0.15s; }
+    .tab-btn:hover { border-color: var(--text); }
+    .tab-btn.active { background: var(--br-green); color: #FFFFFF; border-color: var(--br-green); }
+    .map-frame { display: none; width: 100%; height: 680px; border: none; }
+    .map-frame.active { display: block; }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:16px;background:#2E7D5B;border-radius:2px;position:relative;overflow:hidden;">
+        <span style="width:11px;height:11px;background:#EAB308;transform:rotate(45deg);display:block;"></span>
+        <span style="width:6px;height:6px;background:#1E40AF;border-radius:50%;position:absolute;"></span>
+      </span>
+      БРАЗИЛИЯ В ЦИФРАХ
+    </a>
+    <nav class="nav-links">
+      <a href="violence.html">Насилие</a>
+      <a href="economy-deaths.html">Экономика и неравенство</a>
+      <a href="property-drugs.html">Имущество и наркотрафик</a>
+      <a href="demography-correlations.html" class="current">Демография и корреляции</a>
+      <span style="margin-left:10px;border-left:1px solid #ddd;padding-left:10px;">
+        <button onclick="applyLang('ru')" style="border:0;background:none;cursor:pointer;">RU</button>
+        <button onclick="applyLang('en')" style="border:0;background:none;cursor:pointer;">EN</button>
+        <button onclick="applyLang('pt')" style="border:0;background:none;cursor:pointer;">PT</button>
+      </span>
+    </nav>
+  </div>
+</header>
+<div class="container">
+  <a href="index.html" class="back-link">← На главную страницу</a>
+  <div class="panel">
+    <div class="header">
+      <h1>Демография жертв и статистические корреляции</h1>
+      <p>Расово-гендерный профиль смертности, «скрытые убийства» (IPEA) и связь социально-экономического неравенства с преступностью</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openMap(0, this)">Убийства по расе и полу</button>
+      <button class="tab-btn" onclick="openMap(1, this)">Официальные и «скрытые» убийства</button>
+      <button class="tab-btn" onclick="openMap(2, this)">Расовый разрыв в 27 столицах</button>
+      <button class="tab-btn" onclick="openMap(3, this)">Индекс Джини и разбойные угоны</button>
+      <button class="tab-btn" onclick="openMap(4, this)">Доходы и кражи авто</button>
+    </div>
+    <iframe class="map-frame active" data-id="RCT5F/1/" loading="lazy"></iframe>
+    <iframe class="map-frame" data-id="I4HM3/1/" loading="lazy"></iframe>
+    <iframe class="map-frame" data-id="29Ru8/1/" loading="lazy"></iframe>
+    <iframe class="map-frame" data-id="rR0Kd/1/" loading="lazy"></iframe>
+    <iframe class="map-frame" data-id="SlTeT/2/" loading="lazy"></iframe>
+  </div>
+</div>
+<script>
+  const domain = ["https:/", "datawrapper.dwcdn.net"].join("/");
+  document.querySelectorAll('.map-frame').forEach(f => f.src = domain + "/" + f.getAttribute('data-id'));
+  function openMap(index, btn) {
+    document.querySelectorAll('.map-frame').forEach((el, i) => el.classList.toggle('active', i === index));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+<script src="i18n.js"></script>
+<script>applyLang(localStorage.getItem('lang') || 'ru');</script>
+</body>
+</html>
