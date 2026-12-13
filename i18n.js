@@ -162,7 +162,7 @@ const dict = {
 };
 function applyLang(lang) {
   localStorage.setItem('lang', lang);
-  document.querySelectorAll('a, h1, h2, h3, p, span, button, div, footer').forEach(el => {
+  document.querySelectorAll('a, h1, h2, h3, p, span, button, div, footer, strong').forEach(el => {
     el.childNodes.forEach(node => {
       if (node.nodeType === 3 && node.textContent.trim()) {
         const t = node._ru || node.textContent.trim();
