@@ -135,14 +135,22 @@ const dict = {
   "Экономика и неравенство": { en: "Economy & Inequality", pt: "Economia e Desigualdade" },
   "Имущество и наркотрафик": { en: "Property & Drugs", pt: "Patrimônio e Tráfico" },
   "← На главную страницу": { en: "← BACK TO HOME", pt: "← VOLTAR AO INÍCIO" }
+    "Дата-исследование • 2026": { en: "Data Research • 2026", pt: "Pesquisa de Dados • 2026" },
+  "География неравенства и преступности в Бразилии": { en: "Geography of Inequality and Crime in Brazil", pt: "Geografia da Desigualdade e do Crime no Brasil" },
+  "Интерактивный атлас на основе официальной статистики Минюста (SINESP VDE) и переписи населения (IBGE): как классовое расслоение, капитал и периферийное развитие определяют карту преступлений.": { en: "Interactive atlas based on official Ministry of Justice (SINESP VDE) and IBGE census data: how class stratification, capital, and peripheral development shape the crime map.", pt: "Atlas interativo baseado em dados oficiais do Ministério da Justiça (SINESP VDE) e do Censo IBGE: como a estratificação de classes, o capital e o desenvolvimento periférico moldam o mapa da criminalidade." },
+  "Разделы исследования": { en: "Research Sections", pt: "Seções da Pesquisa" }
 };
 function applyLang(lang) {
   localStorage.setItem('lang', lang);
   document.querySelectorAll('a, h1, h2, h3, p, span, button').forEach(el => {
-    if (el.children.length === 0) {
-      const t = el.dataset.ru || el.textContent.trim();
-      if (!el.dataset.ru) el.dataset.ru = t;
-      el.textContent = (lang === 'ru') ? t : (dict[t]?.[lang] || t);
-    }
+    el.childNodes.forEach(node => {
+      if (node.nodeType === 3 && node.textContent.trim()) {
+        const t = node._ru || node.textContent.trim();
+        if (!node._ru) node._ru = t;
+        const translated = (lang === 'ru') ? t : (dict[t]?.[lang] || t);
+        node.textContent = node.textContent.replace(node.textContent.trim(), translated);
+      }
+    });
   });
 }
+
