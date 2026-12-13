@@ -3,64 +3,338 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Статистика и аналитика Бразилии</title>
+  <title>Бразилия в цифрах — Аналитика и карты от @tulpsred</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 30px 20px; background: #f4f5f7; color: #1f2937; }
-    .container { max-width: 900px; margin: 0 auto; }
-    .hero { background: #fff; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 24px; }
-    .hero h1 { margin: 0 0 10px 0; font-size: 26px; }
-    .hero p { margin: 0; font-size: 15px; color: #4b5563; line-height: 1.5; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .card { background: #fff; padding: 24px; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); text-decoration: none; color: inherit; border: 1px solid #e5e7eb; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: #111827; }
-    .card h2 { margin: 0 0 8px 0; font-size: 18px; }
-    .card p { margin: 0 0 16px 0; font-size: 14px; color: #6b7280; line-height: 1.4; }
-    .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: #dcfce7; color: #166534; align-self: flex-start; }
-    .footer { margin-top: 30px; text-align: center; font-size: 13px; color: #9ca3af; }
-    .footer a { color: #6b7280; }
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --text: #141413;
+      --muted: #5C5C58;
+      --border: #E2E0D8;
+      --br-green: #009C3B;
+      --br-yellow: #FFDF00;
+      --marx-red: #D92D20;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .logo-flag {
+      display: inline-flex;
+      width: 24px;
+      height: 16px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.1);
+    }
+    .logo-flag span:nth-child(1) { background: var(--br-green); flex: 1; }
+    .logo-flag span:nth-child(2) { background: var(--br-yellow); flex: 1; }
+    .logo-flag span:nth-child(3) { background: var(--marx-red); flex: 1; }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    .hero {
+      margin-bottom: 44px;
+      padding-bottom: 36px;
+      border-bottom: 2px solid var(--text);
+    }
+    .kicker {
+      display: inline-block;
+      background: var(--br-yellow);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 16px 0;
+      font-size: clamp(28px, 4.5vw, 46px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 860px;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 740px;
+      line-height: 1.55;
+    }
+
+    .facts-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .fact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .fact-num {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .fact-num.green { color: var(--br-green); }
+    .fact-num.red { color: var(--marx-red); }
+    .fact-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+    }
+    .card.red::before { background: var(--marx-red); }
+    .card.green::before { background: var(--br-green); }
+    .card.yellow::before { background: var(--br-yellow); }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--text);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+    .card.red .card-tag { background: #FEE4E2; color: var(--marx-red); }
+    .card.green .card-tag { background: #DCFCE7; color: var(--br-green); }
+    .card.yellow .card-tag { background: #FEF9C3; color: #854D0E; }
+
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0 0 24px 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .card-cta {
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+    }
+
+    .methodology {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--marx-red);
+      border-radius: 10px;
+      padding: 24px 28px;
+    }
+    .methodology h3 {
+      margin: 0 0 8px 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .methodology p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer a {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--br-yellow);
+    }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="hero">
-    <h1>Аналитика и карты Бразилии</h1>
-    <p>Интерактивные дашборды на основе официальной государственной статистики (SINESP VDE, IBGE) в разрезе муниципалитетов и штатов.</p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-flag"><span></span><span></span><span></span></span>
+      БРАЗИЛИЯ В ЦИФРАХ
+    </a>
+    <nav class="nav-links">
+      <a href="violence.html">Насилие</a>
+      <a href="economy-deaths.html">Экономика и смерти</a>
+      <a href="property-drugs.html">Имущество и трафик</a>
+    </nav>
   </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <span class="kicker">Дата-исследование • 2026</span>
+    <h1>География неравенства и преступности в Бразилии</h1>
+    <p>Интерактивный атлас на основе официальной статистики Минюста (SINESP VDE) и переписи населения (IBGE): как классовое расслоение, капитал и периферийное развитие определяют карту преступлений.</p>
+  </section>
+
+  <section class="facts-strip">
+    <div class="fact-box">
+      <div class="fact-num green">5 570</div>
+      <div class="fact-label">муниципалитетов проанализировано в блоке насильственной преступности</div>
+    </div>
+    <div class="fact-box">
+      <div class="fact-num">27</div>
+      <div class="fact-label">федеративных единиц (штатов) в экономическом и имущественном срезах</div>
+    </div>
+    <div class="fact-box">
+      <div class="fact-num red">17</div>
+      <div class="fact-label">интерактивных карт с нормировкой показателей на 100 000 жителей</div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Разделы исследования</h2>
 
   <div class="grid">
-    <a href="violence.html" class="card">
+    <a href="violence.html" class="card red">
       <div>
+        <span class="card-tag">Муниципальный уровень • 6 карт</span>
         <h2>Насильственная преступность</h2>
-        <p>6 интерактивных карт по 5 570 муниципалитетам: убийства, покушения, фемицид, разбой и побои на 100 тыс. жителей.</p>
+        <p>Умышленные убийства, покушения, фемицид, разбой и побои со смертельным исходом по всем 5 570 городам страны.</p>
       </div>
-      <span class="badge">Открыть карты →</span>
+      <span class="card-cta">Открыть атлас насилия →</span>
     </a>
 
-    <a href="economy-deaths.html" class="card">
+    <a href="economy-deaths.html" class="card green">
       <div>
+        <span class="card-tag">Уровень штатов • 6 карт</span>
         <h2>Экономика, неравенство и социальная цена</h2>
-        <p>6 карт по 27 штатам: доходы, ВВП на душу, индекс Джини, гибель в ходе силовых операций и самоубийства.</p>
+        <p>Среднедушевой доход, ВВП на душу населения и индекс Джини в сопоставлении с гибелью от рук силовиков и самоубийствами.</p>
       </div>
-      <span class="badge">Открыть карты →</span>
+      <span class="card-cta">Открыть экономический срез →</span>
     </a>
 
-    <a href="property-drugs.html" class="card">
+    <a href="property-drugs.html" class="card yellow">
       <div>
+        <span class="card-tag">Уровень штатов • 5 карт</span>
         <h2>Имущественные преступления и наркотрафик</h2>
-        <p>5 карт по 27 штатам: кражи и угоны авто, ограбления банков и грузов, наркоторговля на 100 тыс. жителей.</p>
+        <p>Тайные кражи и разбойные угоны авто, налёты на банки и грузовые коридоры, а также статистика выявления наркоторговли.</p>
       </div>
-      <span class="badge">Открыть карты →</span>
+      <span class="card-cta">Открыть имущественный блок →</span>
     </a>
   </div>
 
-  <div class="footer">
-    Подготовлено автором канала <a href="https://t.me" target="_blank">@tulpsred</a>
-  </div>
-</div>
+  <section class="methodology">
+    <h3>О методологии и источниках</h3>
+    <p>Все абсолютные показатели преступности и смертности пересчитаны на <strong>100 000 жителей</strong> по данным переписи IBGE, чтобы корректно сопоставлять мегаполисы Юго-Востока с малонаселёнными муниципалитетами Амазонии. Экономические метрики приведены по данным PNAD Contínua и Contas Regionais (IBGE).</p>
+  </section>
+</main>
+
+<footer class="footer">
+  Исследование и визуализация подготовлены автором канала <a href="https://t.me" target="_blank">@tulpsred</a>
+</footer>
 
 </body>
 </html>
 
-</body>
-</html>
