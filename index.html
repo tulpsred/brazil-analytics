@@ -276,20 +276,19 @@
 .card.yellow { background-image: linear-gradient(rgba(20, 20, 19, 0.52), rgba(20, 20, 19, 0.78)), url('images/card-property.jpg') !important; }
   .grid { grid-template-columns: repeat(2, 1fr) !important; }
 @media (max-width: 720px) { .grid { grid-template-columns: 1fr !important; } }
-.card.demo { background-image: linear-gradient(rgba(20, 20, 19, 0.55), rgba(20, 20, 19, 0.82)), url('images/card-economy.jpg') !important; }
+.card.demo::before { background: var(--br-green); }
   </style>
 </head>
 <body>
 
 <header class="topbar">
-  <div class="topbar-inner">
-    <a href="index.html" class="logo">
-         <a href="index.html" class="logo" style="font-weight: 600; letter-spacing: 0.02em;">
+    <div class="topbar-inner">
+    <a href="index.html" class="logo" style="font-weight: 500; letter-spacing: 0.02em;">
       <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:16px;background:#2E7D5B;border-radius:2px;position:relative;overflow:hidden;">
-  <span style="width:11px;height:11px;background:#EAB308;transform:rotate(45deg);display:block;"></span>
-  <span style="width:6px;height:6px;background:#1E40AF;border-radius:50%;position:absolute;"></span>
-</span>
- БРАЗИЛИЯ В ЦИФРАХ
+        <span style="width:11px;height:11px;background:#EAB308;transform:rotate(45deg);display:block;"></span>
+        <span style="width:6px;height:6px;background:#1E40AF;border-radius:50%;position:absolute;"></span>
+      </span>
+      БРАЗИЛИЯ В ЦИФРАХ
     </a>
     <nav class="nav-links">
       <a href="violence.html">Насилие</a>
