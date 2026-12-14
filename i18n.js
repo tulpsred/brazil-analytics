@@ -208,4 +208,8 @@ function applyLang(lang) {
     });
   });
 }
+const fav = document.createElement('link');
+fav.rel = 'icon';
+fav.href = "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 64 44'><rect width='64' height='44' rx='6' fill='%232E7D5B'/><polygon points='32,6 58,22 32,38 6,22' fill='%23EAB308'/><circle cx='32' cy='22' r='10' fill='%231E40AF'/></svg>";
+document.head.appendChild(fav);
 
