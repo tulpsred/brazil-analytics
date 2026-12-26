@@ -99,12 +99,24 @@
 
 <script>
   const domain = ["https:/", "datawrapper.dwcdn.net"].join("/");
-  document.querySelectorAll('.map-frame').forEach(frame => {
-    frame.src = domain + "/" + frame.getAttribute('data-id');
-  });
+
+  function loadFrame(iframe) {
+    if (iframe && !iframe.src) {
+      iframe.src = domain + "/" + iframe.getAttribute('data-id');
+    }
+  }
+
+  // Загружаем ТОЛЬКО первую (видимую) карту при открытии страницы
+  const firstFrame = document.querySelector('.map-frame.active');
+  loadFrame(firstFrame);
 
   function openMap(index, btn) {
-    document.querySelectorAll('.map-frame').forEach((el, i) => el.classList.toggle('active', i === index));
+    const frames = document.querySelectorAll('.map-frame');
+    frames.forEach((el, i) => {
+      const isTarget = (i === index);
+      el.classList.toggle('active', isTarget);
+      if (isTarget) loadFrame(el);
+    });
     document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
     btn.classList.add('active');
   }
