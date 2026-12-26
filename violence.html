@@ -90,39 +90,22 @@
       <button class="tab-btn" onclick="openMap(5, this)">Побои со смерт. исходом</button>
     </div>
 
-    <iframe class="map-frame active" data-id="qkte4/1/" loading="lazy"></iframe>
-    <iframe class="map-frame" data-id="QxSjV/3/" loading="lazy"></iframe>
-    <iframe class="map-frame" data-id="idgbD/3/" loading="lazy"></iframe>
-    <iframe class="map-frame" data-id="ZeAX6/1/" loading="lazy"></iframe>
-    <iframe class="map-frame" data-id="fcAMp/1/" loading="lazy"></iframe>
-    <iframe class="map-frame" data-id="1qm5F/1/" loading="lazy"></iframe>
+    <iframe id="main-frame" class="map-frame active" style="display:block;width:100%;height:680px;border:none;"></iframe>
   </div>
 </div>
-
 <script>
   const domain = ["https:/", "datawrapper.dwcdn.net"].join("/");
-
-  function loadFrame(iframe) {
-    if (iframe && !iframe.src) {
-      iframe.src = domain + "/" + iframe.getAttribute('data-id');
-    }
-  }
-
-  // Загружаем ТОЛЬКО первую (видимую) карту при открытии страницы
-  const firstFrame = document.querySelector('.map-frame.active');
-  loadFrame(firstFrame);
+  const ids = ["qkte4/1/", "0987X/1/", "idgbD/3/", "4cF4w/1/", "P229I/1/", "qW3vG/1/"];
+  const frame = document.getElementById('main-frame');
+  frame.src = domain + "/" + ids[0];
 
   function openMap(index, btn) {
-    const frames = document.querySelectorAll('.map-frame');
-    frames.forEach((el, i) => {
-      const isTarget = (i === index);
-      el.classList.toggle('active', isTarget);
-      if (isTarget) loadFrame(el);
-    });
+    frame.src = domain + "/" + ids[index];
     document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
     btn.classList.add('active');
   }
 </script>
+
   <script src="i18n.js"></script>
 <script>applyLang(localStorage.getItem('lang') || 'ru');</script>
 </body>
