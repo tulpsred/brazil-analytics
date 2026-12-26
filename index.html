@@ -278,6 +278,13 @@
 @media (max-width: 720px) { .grid { grid-template-columns: 1fr !important; } }
 .card.demo::before { background: var(--br-green); }
 .card.demo { background-image: linear-gradient(rgba(20, 20, 19, 0.48), rgba(20, 20, 19, 0.76)), url('images/card-demo.jpg') !important; }
+  .topbar-inner { flex-wrap: nowrap !important; gap: 12px !important; }
+.logo, .nav-links a, .nav-links button, .topbar-inner a { white-space: nowrap !important; }
+.nav-links { flex-wrap: nowrap !important; gap: 14px !important; font-size: 13px !important; }
+.nav-links span { display: inline-flex !important; align-items: center !important; gap: 4px !important; }
+@media (max-width: 960px) {
+  .topbar-inner, .nav-links { flex-wrap: wrap !important; }
+}
   </style>
 </head>
 <body>
