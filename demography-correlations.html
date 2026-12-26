@@ -68,13 +68,9 @@
       <button class="tab-btn" onclick="openMap(4, this)">Доходы и кражи авто</button>
       <button class="tab-btn" onclick="openMap(5, this)">Матрица корреляций (27 штатов)</button>
     </div>
-    <iframe class="map-frame active" data-id="RCT5F/1/" loading="lazy"></iframe>
-    <iframe class="map-frame" data-id="I4HM3/1/" loading="lazy"></iframe>
-    <iframe class="map-frame" data-id="29Ru8/1/" loading="lazy"></iframe>
-    <iframe class="map-frame" data-id="rR0Kd/1/" loading="lazy"></iframe>
-    <iframe class="map-frame" data-id="SlTeT/2/" loading="lazy"></iframe>
-  </div>
-      <div class="map-frame" style="height: auto; overflow-x: auto; padding-top: 8px;">
+    <iframe id="main-frame" class="map-frame active" style="display:block;width:100%;height:680px;border:none;"></iframe>
+
+    <div id="corr-table" style="display:none; overflow-x: auto; padding-top: 8px;">
       <h3 style="margin: 0 0 8px 0; font-size: 19px; font-weight: 500;">Корреляция социально-экономических факторов и преступности (N = 27 штатов)</h3>
       <p style="margin: 0 0 18px 0; font-size: 14px; color: var(--muted);">Линейный коэффициент Пирсона (r) и ранговый коэффициент Спирмена (ρ, устойчивый к выбросам). Жирным выделены статистически значимые связи (p &lt; 0,05).</p>
       <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left;">
@@ -102,7 +98,7 @@
           <tr style="border-bottom: 1px solid var(--border);">
             <td style="padding: 12px; font-weight: 500;">Выявленная наркоторговля</td>
             <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.44 (p = 0.02)<br>ρ = +0.55 (p = 0.003)</td>
-            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.45 (p = 0.02)<br>ρ = +0.61 (p = 0.001)</td>
+            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.45 (p = 0.02)<br>ρ = +0.61 (p &lt; 0.001)</td>
             <td style="padding: 12px; color: var(--marx-red); font-weight: 600;">r = -0.42 (p = 0.03)<br>ρ = -0.43 (p = 0.03)</td>
           </tr>
           <tr style="border-bottom: 1px solid var(--border);">
@@ -121,31 +117,30 @@
       </table>
       <p style="margin: 16px 0 0 0; font-size: 13px; color: var(--muted);">Тайные кражи напрямую растут вместе с достатком региона, тогда как насильственный разбой определяется уровнем расслоения (индексом Джини). Гибель от рук полиции и самоубийства не сводятся к линейным экономическим показателям штатов.</p>
     </div>
+  </div>
 </div>
+
 <script>
   const domain = ["https:/", "datawrapper.dwcdn.net"].join("/");
-
-  function loadFrame(iframe) {
-    if (iframe && !iframe.src) {
-      iframe.src = domain + "/" + iframe.getAttribute('data-id');
-    }
-  }
-
-  // Загружаем ТОЛЬКО первую (видимую) карту при открытии страницы
-  const firstFrame = document.querySelector('.map-frame.active');
-  loadFrame(firstFrame);
+  const ids = ["RCT5F/1/", "I4HM3/1/", "29Ru8/1/", "rR0Kd/1/", "SlTeT/2/"];
+  const frame = document.getElementById('main-frame');
+  const table = document.getElementById('corr-table');
+  frame.src = domain + "/" + ids[0];
 
   function openMap(index, btn) {
-    const frames = document.querySelectorAll('.map-frame');
-    frames.forEach((el, i) => {
-      const isTarget = (i === index);
-      el.classList.toggle('active', isTarget);
-      if (isTarget) loadFrame(el);
-    });
+    if (index === 5) {
+      frame.style.display = 'none';
+      table.style.display = 'block';
+    } else {
+      table.style.display = 'none';
+      frame.style.display = 'block';
+      frame.src = domain + "/" + ids[index];
+    }
     document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
     btn.classList.add('active');
   }
 </script>
+
 <script src="i18n.js"></script>
 <script>applyLang(localStorage.getItem('lang') || 'ru');</script>
 </body>
