@@ -107,8 +107,21 @@ const translations = {
   "Для академической проверки и повторного анализа все очищенные и нормированные таблицы по 27 штатам и 5 570 муниципалитетам (SINESP VDE, IBGE, IPEA) доступны для прямого скачивания в открытом репозитории проекта:": { en: "For academic verification and replication, all cleaned and normalized datasets across 27 states and 5,570 municipalities (SINESP VDE, IBGE, IPEA) are available for direct download in the project's open repository:", pt: "Para verificação acadêmica e replicação, todas as bases limpas e padronizadas dos 27 estados e 5.570 municípios (SINESP VDE, IBGE, IPEA) estão disponíveis para download direto no repositório aberto do projeto:" },
   "↓ Скачать сводную базу по штатам и городам (XLSX)": { en: "↓ Download Master Dataset: States & Cities (XLSX)", pt: "↓ Baixar Base Consolidada: Estados e Municípios (XLSX)" },
   "Репозиторий на GitHub →": { en: "GitHub Repository →", pt: "Repositório no GitHub →" },
-  "Матрица корреляций (27 штатов)": { en: "Correlation Matrix (27 States)", pt: "Matriz de Correlação (27 Estados)" }
-  }
+  "Матрица корреляций (27 штатов)": { en: "Correlation Matrix (27 States)", pt: "Matriz de Correlação (27 Estados)" },
+  "Матрица корреляций (27 штатов)": { en: "Correlation Matrix (27 States)", pt: "Matriz de Correlação (27 Estados)" },
+  "Корреляция социально-экономических факторов и преступности (N = 27 штатов)": { en: "Correlation Between Socioeconomic Factors and Crime (N = 27 States)", pt: "Correlação entre Fatores Socioeconômicos e Criminalidade (N = 27 Estados)" },
+  "Линейный коэффициент Пирсона (r) и ранговый коэффициент Спирмена (ρ, устойчивый к выбросам). Жирным выделены статистически значимые связи (p < 0,05).": { en: "Pearson linear correlation (r) and Spearman rank correlation (ρ, robust to outliers). Statistically significant relationships (p < 0.05) are highlighted in bold.", pt: "Correlação linear de Pearson (r) e correlação de postos de Spearman (ρ, robusta a outliers). Relações estatisticamente significativas (p < 0,05) estão em negrito." },
+  "Категория (на 100 тыс. жителей)": { en: "Category (per 100k inhabitants)", pt: "Categoria (por 100 mil habitantes)" },
+  "Среднедушевой доход (BRL)": { en: "Per Capita Income (BRL)", pt: "Renda per Capita (BRL)" },
+  "ВВП на душу населения": { en: "GDP Per Capita", pt: "PIB per Capita" },
+  "Индекс Джини (неравенство)": { en: "Gini Index (Inequality)", pt: "Índice de Gini (Desigualdade)" },
+  "Тайные кражи авто (Furto)": { en: "Vehicle Theft (Furto)", pt: "Furto de Veículo" },
+  "Разбойные угоны авто (Roubo)": { en: "Armed Carjacking (Roubo)", pt: "Roubo de Veículo" },
+  "Выявленная наркоторговля": { en: "Recorded Drug Trafficking", pt: "Tráfico de Drogas Registrado" },
+  "Гибель от действий силовиков": { en: "Deaths by State Agents", pt: "Morte por Intervenção do Estado" },
+  "Самоубийства": { en: "Suicides", pt: "Suicídios" },
+  "Тайные кражи напрямую растут вместе с достатком региона, тогда как насильственный разбой определяется уровнем расслоения (индексом Джини). Гибель от рук полиции и самоубийства не сводятся к линейным экономическим показателям штатов.": { en: "Non-violent theft rises directly with regional wealth, whereas armed robbery is driven by inequality (Gini index). Police killings and suicides cannot be reduced to linear state-level economic indicators.", pt: "O furto cresce diretamente com a riqueza regional, enquanto o roubo armado é impulsionado pela desigualdade (índice de Gini). Mortes por intervenção policial e suicídios não se reduzem a indicadores econômicos lineares." }
+}
 };
 
 const originalRu = {};
