@@ -66,6 +66,7 @@
       <button class="tab-btn" onclick="openMap(2, this)">Расовый разрыв в 27 столицах</button>
       <button class="tab-btn" onclick="openMap(3, this)">Индекс Джини и разбойные угоны</button>
       <button class="tab-btn" onclick="openMap(4, this)">Доходы и кражи авто</button>
+      <button class="tab-btn" onclick="openMap(5, this)">Матрица корреляций (27 штатов)</button>
     </div>
     <iframe class="map-frame active" data-id="RCT5F/1/" loading="lazy"></iframe>
     <iframe class="map-frame" data-id="I4HM3/1/" loading="lazy"></iframe>
@@ -73,6 +74,53 @@
     <iframe class="map-frame" data-id="rR0Kd/1/" loading="lazy"></iframe>
     <iframe class="map-frame" data-id="SlTeT/2/" loading="lazy"></iframe>
   </div>
+      <div class="map-frame" style="height: auto; overflow-x: auto; padding-top: 8px;">
+      <h3 style="margin: 0 0 8px 0; font-size: 19px; font-weight: 500;">Корреляция социально-экономических факторов и преступности (N = 27 штатов)</h3>
+      <p style="margin: 0 0 18px 0; font-size: 14px; color: var(--muted);">Линейный коэффициент Пирсона (r) и ранговый коэффициент Спирмена (ρ, устойчивый к выбросам). Жирным выделены статистически значимые связи (p &lt; 0,05).</p>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left;">
+        <thead>
+          <tr style="border-bottom: 2px solid var(--text); background: var(--bg);">
+            <th style="padding: 12px;">Категория (на 100 тыс. жителей)</th>
+            <th style="padding: 12px;">Среднедушевой доход (BRL)</th>
+            <th style="padding: 12px;">ВВП на душу населения</th>
+            <th style="padding: 12px;">Индекс Джини (неравенство)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px; font-weight: 500;">Тайные кражи авто (Furto)</td>
+            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.58 (p = 0.002)<br>ρ = +0.63 (p &lt; 0.001)</td>
+            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.55 (p = 0.003)<br>ρ = +0.66 (p &lt; 0.001)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.14 (н/з)<br>ρ = -0.17 (н/з)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px; font-weight: 500;">Разбойные угоны авто (Roubo)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.07 (н/з)<br>ρ = -0.35 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.16 (н/з)<br>ρ = -0.44 (p = 0.02)</td>
+            <td style="padding: 12px; color: var(--marx-red); font-weight: 600;">r = +0.57 (p = 0.002)<br>ρ = +0.51 (p = 0.006)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px; font-weight: 500;">Выявленная наркоторговля</td>
+            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.44 (p = 0.02)<br>ρ = +0.55 (p = 0.003)</td>
+            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.45 (p = 0.02)<br>ρ = +0.61 (p = 0.001)</td>
+            <td style="padding: 12px; color: var(--marx-red); font-weight: 600;">r = -0.42 (p = 0.03)<br>ρ = -0.43 (p = 0.03)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid var(--border);">
+            <td style="padding: 12px; font-weight: 500;">Гибель от действий силовиков</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.26 (н/з)<br>ρ = -0.26 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.25 (н/з)<br>ρ = -0.23 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.04 (н/з)<br>ρ = -0.02 (н/з)</td>
+          </tr>
+          <tr>
+            <td style="padding: 12px; font-weight: 500;">Самоубийства</td>
+            <td style="padding: 12px; color: var(--muted);">r = +0.16 (н/з)<br>ρ = +0.17 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = +0.17 (н/з)<br>ρ = +0.19 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.18 (н/з)<br>ρ = -0.16 (н/з)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin: 16px 0 0 0; font-size: 13px; color: var(--muted);">Тайные кражи напрямую растут вместе с достатком региона, тогда как насильственный разбой определяется уровнем расслоения (индексом Джини). Гибель от рук полиции и самоубийства не сводятся к линейным экономическим показателям штатов.</p>
+    </div>
 </div>
 <script>
   const domain = ["https:/", "datawrapper.dwcdn.net"].join("/");
