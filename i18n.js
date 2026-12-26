@@ -101,7 +101,13 @@ const translations = {
     "pt-1": "Roubo de Veículo",
     "pt-2": "Roubo a Banco",
     "pt-3": "Roubo de Carga",
-    "pt-4": "Tráfico de Drogas"
+    "pt-4": "Tráfico de Drogas",
+    "← Портфолио": { en: "← Portfolio", pt: "← Portfólio" },
+  "Открытые данные и воспроизводимость (Open Data)": { en: "Open Data & Reproducibility", pt: "Dados Abertos e Reprodutibilidade" },
+  "Для академической проверки и повторного анализа все очищенные и нормированные таблицы по 27 штатам и 5 570 муниципалитетам (SINESP VDE, IBGE, IPEA) доступны для прямого скачивания в открытом репозитории проекта:": { en: "For academic verification and replication, all cleaned and normalized datasets across 27 states and 5,570 municipalities (SINESP VDE, IBGE, IPEA) are available for direct download in the project's open repository:", pt: "Para verificação acadêmica e replicação, todas as bases limpas e padronizadas dos 27 estados e 5.570 municípios (SINESP VDE, IBGE, IPEA) estão disponíveis para download direto no repositório aberto do projeto:" },
+  "↓ Скачать сводную базу по штатам и городам (XLSX)": { en: "↓ Download Master Dataset: States & Cities (XLSX)", pt: "↓ Baixar Base Consolidada: Estados e Municípios (XLSX)" },
+  "Репозиторий на GitHub →": { en: "GitHub Repository →", pt: "Repositório no GitHub →" },
+  "Матрица корреляций (27 штатов)": { en: "Correlation Matrix (27 States)", pt: "Matriz de Correlação (27 Estados)" }
   }
 };
 
