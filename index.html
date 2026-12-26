@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Бразилия в цифрах — Аналитика и карты от @tulpsred</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://datawrapper.dwcdn.net">
   <style>
        :root {
       --bg: #FAF9F6;
@@ -271,19 +271,19 @@
 .card p { color: rgba(255, 255, 255, 0.88) !important; }
 .card h2, .card-cta { color: #FFFFFF !important; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); }
 .card-tag { background: rgba(255, 255, 255, 0.18) !important; color: #FFFFFF !important; backdrop-filter: blur(4px); }
-.card.red { background-image: linear-gradient(rgba(20, 20, 19, 0.52), rgba(20, 20, 19, 0.78)), url('images/card-violence.jpg') !important; }
-.card.green { background-image: linear-gradient(rgba(20, 20, 19, 0.52), rgba(20, 20, 19, 0.78)), url('images/card-economy.jpg') !important; }
-.card.yellow { background-image: linear-gradient(rgba(20, 20, 19, 0.52), rgba(20, 20, 19, 0.78)), url('images/card-property.jpg') !important; }
+.card.red { background-image: linear-gradient(rgba(20, 20, 19, 0.52), rgba(20, 20, 19, 0.78)), url('images/card-violence.webp') !important; }
+.card.green { background-image: linear-gradient(rgba(20, 20, 19, 0.52), rgba(20, 20, 19, 0.78)), url('images/card-economy.webp') !important; }
+.card.yellow { background-image: linear-gradient(rgba(20, 20, 19, 0.52), rgba(20, 20, 19, 0.78)), url('images/card-property.webp') !important; }
   .grid { grid-template-columns: repeat(2, 1fr) !important; }
 @media (max-width: 720px) { .grid { grid-template-columns: 1fr !important; } }
 .card.demo::before { background: var(--br-green); }
-.card.demo { background-image: linear-gradient(rgba(20, 20, 19, 0.48), rgba(20, 20, 19, 0.76)), url('images/card-demo.jpg') !important; }
+.card.demo { background-image: linear-gradient(rgba(20, 20, 19, 0.48), rgba(20, 20, 19, 0.76)), url('images/card-demo.webp') !important; }
   .topbar-inner { flex-wrap: nowrap !important; gap: 12px !important; }
 .logo, .nav-links a, .nav-links button, .topbar-inner a { white-space: nowrap !important; }
 .nav-links { flex-wrap: nowrap !important; gap: 14px !important; font-size: 13px !important; }
 .nav-links span { display: inline-flex !important; align-items: center !important; gap: 4px !important; }
 @media (max-width: 960px) {
-  .topbar-inner, .nav-links { flex-wrap: wrap !important; }
+  .topbar-inner, .topbar-inner > div, .nav-links { flex-wrap: wrap !important; }
 }
   </style>
 </head>
@@ -394,6 +394,8 @@
 </footer>
 <script src="i18n.js"></script>
 <script>applyLang(localStorage.getItem('lang') || 'ru');</script>
+<script type="speculationrules">
+{"prerender":[{"where":{"href_matches":"/brazil-analytics/*"},"eagerness":"moderate"}]}
+</script>
 </body>
 </html>
-

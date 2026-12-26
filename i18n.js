@@ -81,12 +81,13 @@ const dict = {
 };
 function applyLang(lang) {
   localStorage.setItem('lang', lang);
+  document.documentElement.lang = lang;
   document.querySelectorAll('a, h1, h2, h3, p, span, button, div, footer, strong, th, td').forEach(el => {
     el.childNodes.forEach(node => {
       if (node.nodeType === 3 && node.textContent.trim()) {
         const t = node._ru || node.textContent.replace(/\s+/g, ' ').trim();
         if (!node._ru) node._ru = t;
-        const translated = (lang === 'ru') ? t : (dict[t]?.[lang] || t);
+        const translated = (lang === 'ru') ? t : (dict[t]?.[lang] || t.replace('н/з', 'n.s.'));
         node.textContent = node.textContent.replace(node.textContent.trim(), translated);
       }
     });

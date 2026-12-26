@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Имущество и наркотрафик — Бразилия в цифрах</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://datawrapper.dwcdn.net">
   <style>
     :root {
       --bg: #FAF9F6;
@@ -20,7 +20,7 @@
     .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; }
     .topbar-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 16px; text-decoration: none; color: var(--text); letter-spacing: 0.02em; }
-    .nav-links { display: flex; gap: 20px; font-size: 14px; font-weight: 500; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; font-weight: 500; }
     .nav-links a { color: var(--muted); text-decoration: none; }
     .nav-links a:hover, .nav-links a.current { color: var(--text); border-bottom: 2px solid var(--marx-red); padding-bottom: 2px; }
 
@@ -38,7 +38,7 @@
     .tab-btn:hover { border-color: var(--text); }
     .tab-btn.active { background: var(--marx-red); color: #FFFFFF; border-color: var(--marx-red); }
 
-    .map-frame { display: none; width: 100%; height: 850px; border: none; }
+    .map-frame { display: none; width: 100%; height: 680px; border: none; }
     .map-frame.active { display: block; }
     @media (max-width: 640px) {
       .container { padding: 16px 12px; }
@@ -88,23 +88,32 @@
       <button class="tab-btn" onclick="openMap(3, this)">Ограбления грузов</button>
       <button class="tab-btn" onclick="openMap(4, this)">Наркоторговля</button>
     </div>
-<iframe id="main-frame" class="map-frame active" style="display:block;width:100%;height:680px;border:none;"></iframe>
+<div id="maps"></div>
   </div>
 </div>
 
 <script>
-  const domain = ["https:/", "datawrapper.dwcdn.net"].join("/");
   const ids = ["dhg0W/1/", "ZtmEq/1/", "qgR1a/1/", "2Geq4/1/", "AxMBe/1/"];
-  const frame = document.getElementById('main-frame');
-  frame.src = domain + "/" + ids[0];
-
-  function openMap(index, btn) {
-    frame.src = domain + "/" + ids[index];
-    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-    btn.classList.add('active');
+  const frames = [];
+  const table = document.getElementById('corr-table');
+  function openMap(i, btn) {
+    if (i < ids.length && !frames[i]) {
+      const f = document.createElement('iframe');
+      f.className = 'map-frame';
+      f.src = 'https://datawrapper.dwcdn.net/' + ids[i];
+      document.getElementById('maps').appendChild(f);
+      frames[i] = f;
+    }
+    frames.forEach((f, n) => f.classList.toggle('active', n === i));
+    if (table) table.style.display = i === ids.length ? 'block' : 'none';
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
   }
+  openMap(0, document.querySelector('.tab-btn'));
 </script>
   <script src="i18n.js"></script>
 <script>applyLang(localStorage.getItem('lang') || 'ru');</script>
+<script type="speculationrules">
+{"prerender":[{"where":{"href_matches":"/brazil-analytics/*"},"eagerness":"moderate"}]}
+</script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Демография жертв и корреляции — Бразилия в цифрах</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 44'%3E%3Crect width='64' height='44' rx='6' fill='%232E7D5B'/%3E%3Cpolygon points='32,6 58,22 32,38 6,22' fill='%23EAB308'/%3E%3Ccircle cx='32' cy='22' r='10' fill='%231E40AF'/%3E%3C/svg%3E">
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 44'%3E%3Crect width='64' height='44' rx='6' fill='%232E7D5B'/%3E%3Cpolygon points='32,6 58,22 32,38 6,22' fill='%23EAB308'/%3E%3Ccircle cx='32' cy='22' r='10' fill='%231E40AF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://datawrapper.dwcdn.net">
   <style>
     :root { --bg: #FAF9F6; --surface: #FFFFFF; --text: #1F2421; --muted: #646B66; --border: #E4E6E1; --br-green: #2E7D5B; --marx-red: #B84A39; }
     * { box-sizing: border-box; }
@@ -68,7 +68,7 @@
       <button class="tab-btn" onclick="openMap(4, this)">Доходы и кражи авто</button>
       <button class="tab-btn" onclick="openMap(5, this)">Матрица корреляций (27 штатов)</button>
     </div>
-    <iframe id="main-frame" class="map-frame active" style="display:block;width:100%;height:680px;border:none;"></iframe>
+    <div id="maps"></div>
 
     <div id="corr-table" style="display:none; overflow-x: auto; padding-top: 8px;">
       <h3 style="margin: 0 0 8px 0; font-size: 19px; font-weight: 500;">Корреляция социально-экономических факторов и преступности (N = 27 штатов)</h3>
@@ -85,33 +85,33 @@
         <tbody>
           <tr style="border-bottom: 1px solid var(--border);">
             <td style="padding: 12px; font-weight: 500;">Тайные кражи авто (Furto)</td>
-            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.58 (p = 0.002)<br>ρ = +0.63 (p &lt; 0.001)</td>
-            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.55 (p = 0.003)<br>ρ = +0.66 (p &lt; 0.001)</td>
-            <td style="padding: 12px; color: var(--muted);">r = -0.14 (н/з)<br>ρ = -0.17 (н/з)</td>
+            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.52 (p = 0.005)<br>ρ = +0.56 (p = 0.003)</td>
+            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.55 (p = 0.003)<br>ρ = +0.60 (p &lt; 0.001)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.09 (н/з)<br>ρ = -0.13 (н/з)</td>
           </tr>
           <tr style="border-bottom: 1px solid var(--border);">
             <td style="padding: 12px; font-weight: 500;">Разбойные угоны авто (Roubo)</td>
-            <td style="padding: 12px; color: var(--muted);">r = -0.07 (н/з)<br>ρ = -0.35 (н/з)</td>
-            <td style="padding: 12px; color: var(--muted);">r = -0.16 (н/з)<br>ρ = -0.44 (p = 0.02)</td>
-            <td style="padding: 12px; color: var(--marx-red); font-weight: 600;">r = +0.57 (p = 0.002)<br>ρ = +0.51 (p = 0.006)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.14 (н/з)<br>ρ = -0.34 (н/з)</td>
+            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = -0.14 (н/з)<br>ρ = -0.40 (p = 0.04)</td>
+            <td style="padding: 12px; color: var(--marx-red); font-weight: 600;">r = +0.54 (p = 0.004)<br>ρ = +0.56 (p = 0.002)</td>
           </tr>
           <tr style="border-bottom: 1px solid var(--border);">
             <td style="padding: 12px; font-weight: 500;">Выявленная наркоторговля</td>
-            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.44 (p = 0.02)<br>ρ = +0.55 (p = 0.003)</td>
-            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.45 (p = 0.02)<br>ρ = +0.61 (p &lt; 0.001)</td>
-            <td style="padding: 12px; color: var(--marx-red); font-weight: 600;">r = -0.42 (p = 0.03)<br>ρ = -0.43 (p = 0.03)</td>
+            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.48 (p = 0.01)<br>ρ = +0.57 (p = 0.002)</td>
+            <td style="padding: 12px; color: var(--br-green); font-weight: 600;">r = +0.50 (p = 0.008)<br>ρ = +0.64 (p &lt; 0.001)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.32 (н/з)<br>ρ = -0.37 (н/з)</td>
           </tr>
           <tr style="border-bottom: 1px solid var(--border);">
             <td style="padding: 12px; font-weight: 500;">Гибель от действий силовиков</td>
-            <td style="padding: 12px; color: var(--muted);">r = -0.26 (н/з)<br>ρ = -0.26 (н/з)</td>
-            <td style="padding: 12px; color: var(--muted);">r = -0.25 (н/з)<br>ρ = -0.23 (н/з)</td>
-            <td style="padding: 12px; color: var(--muted);">r = -0.04 (н/з)<br>ρ = -0.02 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.22 (н/з)<br>ρ = -0.18 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.21 (н/з)<br>ρ = -0.17 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.07 (н/з)<br>ρ = -0.15 (н/з)</td>
           </tr>
           <tr>
             <td style="padding: 12px; font-weight: 500;">Самоубийства</td>
-            <td style="padding: 12px; color: var(--muted);">r = +0.16 (н/з)<br>ρ = +0.17 (н/з)</td>
-            <td style="padding: 12px; color: var(--muted);">r = +0.17 (н/з)<br>ρ = +0.19 (н/з)</td>
-            <td style="padding: 12px; color: var(--muted);">r = -0.18 (н/з)<br>ρ = -0.16 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = +0.12 (н/з)<br>ρ = +0.19 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = +0.07 (н/з)<br>ρ = +0.12 (н/з)</td>
+            <td style="padding: 12px; color: var(--muted);">r = -0.10 (н/з)<br>ρ = -0.14 (н/з)</td>
           </tr>
         </tbody>
       </table>
@@ -121,27 +121,28 @@
 </div>
 
 <script>
-  const domain = ["https:/", "datawrapper.dwcdn.net"].join("/");
   const ids = ["RCT5F/1/", "I4HM3/1/", "29Ru8/1/", "rR0Kd/1/", "SlTeT/2/"];
-  const frame = document.getElementById('main-frame');
+  const frames = [];
   const table = document.getElementById('corr-table');
-  frame.src = domain + "/" + ids[0];
-
-  function openMap(index, btn) {
-    if (index === 5) {
-      frame.style.display = 'none';
-      table.style.display = 'block';
-    } else {
-      table.style.display = 'none';
-      frame.style.display = 'block';
-      frame.src = domain + "/" + ids[index];
+  function openMap(i, btn) {
+    if (i < ids.length && !frames[i]) {
+      const f = document.createElement('iframe');
+      f.className = 'map-frame';
+      f.src = 'https://datawrapper.dwcdn.net/' + ids[i];
+      document.getElementById('maps').appendChild(f);
+      frames[i] = f;
     }
-    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-    btn.classList.add('active');
+    frames.forEach((f, n) => f.classList.toggle('active', n === i));
+    if (table) table.style.display = i === ids.length ? 'block' : 'none';
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
   }
+  openMap(0, document.querySelector('.tab-btn'));
 </script>
 
 <script src="i18n.js"></script>
 <script>applyLang(localStorage.getItem('lang') || 'ru');</script>
+<script type="speculationrules">
+{"prerender":[{"where":{"href_matches":"/brazil-analytics/*"},"eagerness":"moderate"}]}
+</script>
 </body>
 </html>
